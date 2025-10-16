@@ -1,0 +1,22 @@
+services:
+  ollama:
+    image: ollama/ollama:0.6.8
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+
+  aci-mcp:
+    build: .
+    container_name: aci-mcp
+    network_mode: "host"
+    env_file:
+      - .env
+    environment:
+      - PYTHONPATH=/app
+    restart: unless-stopped
+
+volumes:
+  ollama:
